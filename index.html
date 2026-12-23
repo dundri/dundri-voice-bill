@@ -85,15 +85,15 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .nav-link {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 999px;
       transition: 0.22s ease;
     }
@@ -226,13 +226,6 @@
       background: rgba(229, 185, 58, 0.06);
       border: 1px solid rgba(229, 185, 58, 0.2);
       max-width: 560px;
-    }
-
-    .trust-logo-mini {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex-shrink: 0;
     }
 
     .trust-logo-mini img {
@@ -416,6 +409,18 @@
       color: var(--text-muted);
     }
 
+    .policy-consent {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #94A3B8;
+    }
+
+    .policy-consent a {
+      color: var(--gold-light);
+      text-decoration: underline;
+    }
+
     .msg {
       display: none;
       margin-top: 12px;
@@ -478,7 +483,7 @@
     .sec-head {
       text-align: center;
       max-width: 680px;
-      margin: 0 auto 36px;
+      margin: 0 auto 34px;
     }
 
     .sec-kicker {
@@ -492,7 +497,7 @@
 
     .sec-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
       font-weight: 700;
       margin-bottom: 10px;
       background: linear-gradient(180deg, #FFFFFF, #E5D4A1);
@@ -590,6 +595,94 @@
 
     .claim-row input:focus { border-color: var(--gold); }
 
+    /* ===== POLICIES ACCORDION ===== */
+    .policies-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .policy-item {
+      background: rgba(10, 18, 34, 0.85);
+      border: 1px solid rgba(229, 185, 58, 0.22);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .policy-item[open] { border-color: rgba(229, 185, 58, 0.5); }
+
+    .policy-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      user-select: none;
+    }
+
+    .policy-item summary::-webkit-details-marker { display: none; }
+
+    .policy-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      line-height: 1;
+      color: var(--gold);
+      transition: transform 0.2s ease;
+    }
+
+    .policy-item[open] summary::after { content: "−"; }
+
+    .policy-body {
+      padding: 0 20px 18px;
+      font-size: 0.86rem;
+      color: #CBD5E1;
+      line-height: 1.68;
+      border-top: 1px solid rgba(229, 185, 58, 0.12);
+      padding-top: 14px;
+    }
+
+    .policy-body p { margin-bottom: 9px; }
+    .policy-body p:last-child { margin-bottom: 0; }
+    .policy-body ul { padding-left: 18px; margin-bottom: 9px; }
+    .policy-body li { margin-bottom: 5px; }
+    .policy-body a { color: var(--gold-light); text-decoration: none; }
+    .policy-body a:hover { text-decoration: underline; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .contact-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(5, 9, 18, 0.72);
+      border: 1px solid rgba(229, 185, 58, 0.16);
+    }
+
+    .contact-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+
+    .contact-box strong {
+      font-size: 0.88rem;
+      color: #F8F5EE;
+      word-break: break-word;
+    }
+
     /* ===== FOOTER ===== */
     footer {
       border-top: 1px solid rgba(229, 185, 58, 0.16);
@@ -597,7 +690,7 @@
       text-align: center;
       background: #04060A;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .footer-brand {
@@ -624,9 +717,19 @@
       color: var(--gold-light);
     }
 
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      margin: 14px auto;
+      max-width: 780px;
+      font-size: 0.82rem;
+    }
+
     footer a {
       color: var(--gold-light);
-      font-weight: 700;
+      font-weight: 600;
       text-decoration: none;
     }
 
@@ -653,7 +756,8 @@
     <div class="nav-actions">
       <a class="nav-link" href="#features">Features</a>
       <a class="nav-link" href="#claim">Claim / Update</a>
-      <a class="nav-cta" id="navCta" href="#checkout">Buy Now — ₹1</a>
+      <a class="nav-link" href="#policies">Policies</a>
+      <a class="nav-cta" id="navCta" href="#checkout">Buy Now — ₹599</a>
     </div>
   </nav>
 
@@ -704,7 +808,7 @@
           </div>
           <div class="trust-strip-text">
             <strong>Happy Bharti Group of Company</strong>
-            One-time license • Direct APK download • WhatsApp support
+            One-time license • Direct APK download • WhatsApp &amp; Email support
           </div>
         </div>
       </div>
@@ -712,13 +816,13 @@
       <!-- CHECKOUT CARD -->
       <aside class="checkout-card" id="checkout">
         <div class="offer-strip">
-          <span class="offer-badge" id="offerBadge">LIVE TEST • LIMITED</span>
-          <span class="test-note" id="testNote">Razorpay Live</span>
+          <span class="offer-badge" id="offerBadge">LAUNCH OFFER • LIMITED SLOTS</span>
+          <span class="test-note" id="testNote">Official Live Release</span>
         </div>
 
         <div class="price-row">
           <span class="mrp">MRP ₹1,499</span>
-          <div class="price" id="priceDisplay">₹1</div>
+          <div class="price" id="priceDisplay">₹599</div>
         </div>
         <div class="price-meta">
           One-Time Payment • 1 Android Phone • Future Updates FREE
@@ -735,12 +839,15 @@
         </div>
 
         <div class="field">
-          <label for="buyerEmail">Email (License Key & Download link) *</label>
+          <label for="buyerEmail">Email (License Key &amp; Download link) *</label>
           <input id="buyerEmail" type="email" placeholder="e.g., dukan@gmail.com" autocomplete="email" />
         </div>
 
-        <button class="btn-gold" id="buyBtn" onclick="startCheckout()">BUY NOW — ₹1</button>
-        <div class="secure-line">🔒 Secured by Razorpay • Instant License Key & APK Download</div>
+        <button class="btn-gold" id="buyBtn" onclick="startCheckout()">BUY NOW — ₹599</button>
+        <div class="secure-line">🔒 Secured by Razorpay • Instant License Key &amp; APK Download</div>
+        <div class="policy-consent">
+          By purchasing, you agree to our <a href="#pol-terms" onclick="openPolicy('pol-terms')">Terms</a>, <a href="#pol-privacy" onclick="openPolicy('pol-privacy')">Privacy</a> &amp; <a href="#pol-refund" onclick="openPolicy('pol-refund')">Refund Policy</a>.
+        </div>
 
         <div class="msg" id="buyErr"></div>
         <div class="msg" id="buyOk"></div>
@@ -778,7 +885,7 @@
 
       <article class="feat-card">
         <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-        <h3>Partial Payment & Udhaar Khata</h3>
+        <h3>Partial Payment &amp; Udhaar Khata</h3>
         <p>Aadha cash, aadha udhaar track karo — payment clear hote hi auto-remove.</p>
       </article>
 
@@ -790,13 +897,13 @@
 
       <article class="feat-card">
         <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
-        <h3>Low Stock & Expiry Alerts</h3>
+        <h3>Low Stock &amp; Expiry Alerts</h3>
         <p>Khatam hone wala maal, expiry date, top-selling aur dead stock ek nazar mein.</p>
       </article>
 
       <article class="feat-card">
         <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-        <h3>Sales & Profit Charts</h3>
+        <h3>Sales &amp; Profit Charts</h3>
         <p>Daily, Monthly, Quarterly aur Yearly growth charts seedha phone par.</p>
       </article>
 
@@ -808,14 +915,14 @@
 
       <article class="feat-card">
         <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
-        <h3>Royal Navy & Gold PDF</h3>
+        <h3>Royal Navy &amp; Gold PDF</h3>
         <p>Premium branded invoice PDF 1 click mein customer ke WhatsApp par bhejo.</p>
       </article>
 
       <article class="feat-card">
         <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
         <h3>Offline SQLite + Backup</h3>
-        <p>Aapka data aapke phone mein safe — JSON backup & restore ke saath.</p>
+        <p>Aapka data aapke phone mein safe — JSON backup &amp; restore ke saath.</p>
       </article>
     </div>
 
@@ -833,12 +940,112 @@
 
       <div class="claim-row">
         <input id="claimInput" type="text" placeholder="Enter License Key (DUNDRI-...) OR Payment ID (pay_...)" />
-        <button class="btn-outline" id="claimBtn" onclick="claimOrDownload()" style="width:auto; white-space:nowrap;">VERIFY & GET LINK</button>
+        <button class="btn-outline" id="claimBtn" onclick="claimOrDownload()" style="width:auto; white-space:nowrap;">VERIFY &amp; GET LINK</button>
       </div>
 
       <div class="msg" id="claimErr"></div>
       <div class="msg" id="claimOk"></div>
       <a class="dl-btn" id="claimDl" href="#" target="_blank" rel="noopener">⬇ DOWNLOAD APK (LATEST)</a>
+    </div>
+  </section>
+
+  <!-- POLICIES & CONTACT SECTION -->
+  <section class="section" id="policies" style="padding-top: 8px;">
+    <div class="sec-head" style="margin-bottom: 24px;">
+      <div class="sec-kicker">Legal &amp; Support</div>
+      <h2 class="sec-title" style="font-size: clamp(1.4rem, 2.5vw, 1.95rem);">Policies &amp; Contact Us</h2>
+      <p class="sec-sub">Transparent terms for DUNDRI Voice Bill V2.2 — operated by Happy Bharti Group of Company.</p>
+    </div>
+
+    <div class="policies-wrap">
+      <!-- CONTACT US -->
+      <details class="policy-item" id="pol-contact" open>
+        <summary>Contact Us</summary>
+        <div class="policy-body">
+          <p>For license activation help, device change requests, payment queries, or technical support for <strong>DUNDRI Voice Bill V2.2</strong>, reach out to us directly:</p>
+          <div class="contact-grid">
+            <div class="contact-box">
+              <span>Business Name</span>
+              <strong>Happy Bharti Group of Company</strong>
+            </div>
+            <div class="contact-box">
+              <span>Proprietor / Contact</span>
+              <strong>Rajender Bharti</strong>
+            </div>
+            <div class="contact-box">
+              <span>Phone / WhatsApp</span>
+              <strong><a href="https://wa.me/919857185819" target="_blank" rel="noopener">+91 98571 85819</a></strong>
+            </div>
+            <div class="contact-box">
+              <span>Support Email</span>
+              <strong><a href="mailto:dundrionlinestore@gmail.com">dundrionlinestore@gmail.com</a></strong>
+            </div>
+          </div>
+          <div class="contact-box" style="margin-top: 10px;">
+            <span>Business Address</span>
+            <strong>V.P.O. Kingal, Tehsil Kumarsain, District Shimla, State Himachal Pradesh, Pin Code 172024</strong>
+          </div>
+        </div>
+      </details>
+
+      <!-- DIGITAL DELIVERY -->
+      <details class="policy-item" id="pol-delivery">
+        <summary>Digital Delivery Policy (No Physical Shipping)</summary>
+        <div class="policy-body">
+          <p><strong>DUNDRI Voice Bill V2.2</strong> is a digital Android software product. No physical item, CD, or parcel is shipped by courier.</p>
+          <ul>
+            <li>Immediately after a successful online payment on Razorpay, your unique license key (<code>DUNDRI-...</code>) and direct Android APK download link are displayed on the checkout screen.</li>
+            <li>If your browser closes or network disconnects after payment, enter your Razorpay Payment ID (<code>pay_...</code>) in the <strong>Claim Key / Download Free Update</strong> section above to retrieve your license key and download link.</li>
+            <li>Future V2.x app updates can be downloaded free of cost using your existing active license key.</li>
+            <li>If you do not receive your key due to a technical delay, please contact us on WhatsApp or email with your Payment ID for manual delivery, typically within 24 hours.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- REFUND & CANCELLATION -->
+      <details class="policy-item" id="pol-refund">
+        <summary>Refund &amp; Cancellation Policy</summary>
+        <div class="policy-body">
+          <p>Because DUNDRI Voice Bill V2.2 is delivered digitally as a software license key and direct APK download, purchases are generally non-cancellable and non-refundable once the license key has been activated on a device.</p>
+          <p>However, you are eligible to request a refund within <strong>7 days of purchase</strong> in the following cases:</p>
+          <ul>
+            <li><strong>Duplicate payment:</strong> You were accidentally charged more than once for the same license.</li>
+            <li><strong>Non-delivery / Technical failure:</strong> Payment succeeded, no license key was issued, and our support team cannot resolve the delivery or activation issue on a compatible Android 7.0+ device.</li>
+          </ul>
+          <p>To request a refund, email <a href="mailto:dundrionlinestore@gmail.com">dundrionlinestore@gmail.com</a> or message us on WhatsApp at <strong>+91 98571 85819</strong> with your Razorpay Payment ID, mobile number, and issue description. Approved refunds are processed back to the original payment method, typically within <strong>5–7 business days</strong> (exact credit timing depends on your bank/UPI provider).</p>
+        </div>
+      </details>
+
+      <!-- TERMS & CONDITIONS -->
+      <details class="policy-item" id="pol-terms">
+        <summary>Terms &amp; Conditions</summary>
+        <div class="policy-body">
+          <p>By purchasing or using <strong>DUNDRI Voice Bill V2.2</strong> from <strong>Happy Bharti Group of Company</strong>, you agree to the following terms:</p>
+          <ul>
+            <li><strong>One-Time Single-Device License:</strong> Each ₹599 purchase grants a non-transferable license valid for <strong>1 Android phone</strong> (Android 7.0 or higher). The app does not run on iPhone/iOS.</li>
+            <li><strong>Device Change:</strong> If you change or reset your phone, contact support with your license key and registered mobile number/email for assistance with transferring activation.</li>
+            <li><strong>Voice Feature Requirement:</strong> Offline Hindi/Hinglish voice billing depends on your phone's installed Google Hindi speech pack and microphone permissions.</li>
+            <li><strong>Tax &amp; Accounting Responsibility:</strong> While the app provides GST summary PDF and CSV exports, you remain responsible for verifying bills, GST rates, and tax filings with your CA or accountant.</li>
+            <li><strong>Intellectual Property:</strong> All app code, branding, logo, and designs remain the property of Happy Bharti Group of Company. Unauthorized redistribution, cracking, or resale of license keys or the APK is prohibited and may result in license revocation.</li>
+            <li><strong>Pricing &amp; Changes:</strong> The official one-time price is ₹599 (inclusive of applicable charges shown at checkout) and may be updated for future buyers without affecting previously issued active licenses.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- PRIVACY POLICY -->
+      <details class="policy-item" id="pol-privacy">
+        <summary>Privacy Policy</summary>
+        <div class="policy-body">
+          <p><strong>Happy Bharti Group of Company</strong> respects your privacy. Here is how your information is handled:</p>
+          <ul>
+            <li><strong>Purchase &amp; Licensing Data:</strong> When buying or claiming a license, we collect your Shop Name, Mobile Number, Email Address, and Razorpay Payment ID strictly to generate, verify, and support your license key.</li>
+            <li><strong>Payment Processing:</strong> All payments are processed securely by <strong>Razorpay</strong>. We do not receive, see, or store your card number, CVV, UPI PIN, or netbanking passwords.</li>
+            <li><strong>In-App Business Data:</strong> Bills, inventory, customer udhaar ledger, and reports created inside DUNDRI Voice Bill are stored locally on your Android device in an offline SQLite database unless you choose to export or share them (such as PDF invoices via WhatsApp or JSON backups).</li>
+            <li><strong>Third-Party Sharing:</strong> We do not sell or rent your personal details. Information is shared only with payment/infrastructure services required to complete checkout and licensing (such as Razorpay and Google Workspace storage).</li>
+            <li><strong>Contact &amp; Data Requests:</strong> To update or request deletion of your license contact details, email <a href="mailto:dundrionlinestore@gmail.com">dundrionlinestore@gmail.com</a>.</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -848,17 +1055,26 @@
       <img src="dundri-logo.jpg" alt="DUNDRI Crown Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='dundri-logo.png';}else{this.style.display='none';}" />
       <div class="footer-company">Happy Bharti Group of Company</div>
     </div>
-    <p style="margin-bottom:8px;">
-      Need help or changed your phone? <a id="waSupport" href="#" target="_blank" rel="noopener">WhatsApp Support</a>
+
+    <div class="footer-links">
+      <a href="#pol-contact" onclick="openPolicy('pol-contact')">Contact Us</a>
+      <a href="#pol-delivery" onclick="openPolicy('pol-delivery')">Digital Delivery</a>
+      <a href="#pol-refund" onclick="openPolicy('pol-refund')">Refund Policy</a>
+      <a href="#pol-terms" onclick="openPolicy('pol-terms')">Terms &amp; Conditions</a>
+      <a href="#pol-privacy" onclick="openPolicy('pol-privacy')">Privacy Policy</a>
+    </div>
+
+    <p style="margin-bottom:6px;">
+      Need help or changed your phone? <a id="waSupport" href="#" target="_blank" rel="noopener">WhatsApp Support (+91 98571 85819)</a>
     </p>
-    <p>Powered by <strong>DUNDRI VOICE BILLING</strong></p>
+    <p>© 2026 <strong>Happy Bharti Group of Company</strong> • DUNDRI Voice Bill V2.2</p>
   </footer>
 
   <script>
     // ===== CONFIGURATION =====
     const API_URL = "https://script.google.com/macros/s/AKfycbxuCysKKoy990Gqypm2amiw73FVmcHwpwiXKu8hFipNztMhg8rgDTpngyfsGNt4QQiQ/exec";
-    const RAZORPAY_KEY_ID = "rzp_live_UCdmVPalChcCNK"; // Step 4 mein PowerShell ise auto-fill karega (Secret kabhi mat dalna)
-    const AMOUNT_PAISE = 100; // 100 = ₹1 (Live test). Test pass hone ke baad 59900 (= ₹599) kar dena!
+    const RAZORPAY_KEY_ID = "rzp_live_UCdmVPalChcCNK"; // Step 3 mein PowerShell ise auto-fill karega (Secret kabhi mat dalna)
+    const AMOUNT_PAISE = 59900; // 59900 = ₹599 (Official Live Price)
     const SUPPORT_WHATSAPP = "919857185819";
 
     const RUPEES = Math.round(AMOUNT_PAISE / 100);
@@ -866,13 +1082,20 @@
     document.getElementById("priceDisplay").textContent = "₹" + RUPEES;
     document.getElementById("buyBtn").textContent = BTN_LABEL;
     document.getElementById("navCta").textContent = "Buy Now — ₹" + RUPEES;
-    if (AMOUNT_PAISE >= 59900) {
-      document.getElementById("offerBadge").textContent = "LAUNCH OFFER • LIMITED SLOTS";
-      document.getElementById("testNote").textContent = "Official Live Release";
+    if (AMOUNT_PAISE < 59900) {
+      document.getElementById("offerBadge").textContent = "LIVE TEST • LIMITED";
+      document.getElementById("testNote").textContent = "Razorpay Live Test";
     }
 
     document.getElementById("waSupport").href =
       "https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + encodeURIComponent("Namaste, mujhe DUNDRI VOICE BILL license support chahiye.");
+
+    function openPolicy(id) {
+      const el = document.getElementById(id);
+      if (el && el.tagName === "DETAILS") {
+        el.open = true;
+      }
+    }
 
     function showMsg(id, type, html) {
       const el = document.getElementById(id);
@@ -924,7 +1147,7 @@
         amount: AMOUNT_PAISE,
         currency: "INR",
         name: "DUNDRI VOICE BILL",
-        description: "DUNDRI Voice Bill V2.2 — Happy Bharti Group of Company",
+        description: "DUNDRI Voice Bill V2.2 License — Happy Bharti Group of Company",
         prefill: { name: shop || "DUNDRI Customer", email: email, contact: phone },
         theme: { color: "#E5B93A" },
         handler: async function (response) {
