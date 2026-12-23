@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUNDRI VOICE BILL — Offline Smart Shop ERP</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    :root {
+      --bg: #040B1A;
+      --navy: #0B1A36;
+      --hero: #102852;
+      --gold: #F5C542;
+      --gold-l: #FFE07D;
+      --teal: #2DD4BF;
+      --text: #F5F7FC;
+      --muted: #B0C2DC;
+      --border: rgba(245, 197, 66, 0.38);
+      --danger: #FCA5A5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #102852 0%, #040B1A 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .brand { text-align: center; padding: 18px 0 12px; }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-l);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    h1 { font-size: 30px; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 14px; }
+    .card {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .price-card {
+      background: linear-gradient(160deg, var(--hero), #061024);
+      border: 1.5px solid var(--gold);
+      text-align: center;
+    }
+    .mrp { color: var(--muted); text-decoration: line-through; font-size: 15px; }
+    .price { font-size: 40px; font-weight: 800; color: var(--gold); margin: 2px 0; }
+    .price-note { font-size: 12.5px; color: var(--teal); font-weight: 600; margin-bottom: 14px; }
+    ul.feats { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 8px; }
+    @media (max-width: 560px) { ul.feats { grid-template-columns: 1fr; } }
+    ul.feats li { font-size: 13.5px; color: var(--text); }
+    ul.feats li::before { content: "✓ "; color: var(--teal); font-weight: 800; }
+    label { display: block; text-align: left; font-size: 12px; color: var(--gold-l); font-weight: 700; margin: 10px 0 4px; }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #2C446C;
+      background: #061023;
+      color: var(--text);
+      font-size: 14.5px;
+      outline: none;
+    }
+    input:focus { border-color: var(--gold); }
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 14px;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-gold {
+      background: linear-gradient(90deg, #FFE07D, #E1A626, #BA7D0E);
+      color: #061022;
+    }
+    .btn-outline {
+      background: #091834;
+      color: var(--gold-l);
+      border: 1px solid var(--gold);
+    }
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #082A30;
+      border: 1.5px solid var(--teal);
+      text-align: center;
+    }
+    .key-box {
+      font-family: monospace;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold);
+      background: #040B1A;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--gold);
+      margin: 10px 0;
+      letter-spacing: 0.08em;
+      word-break: break-all;
+    }
+    .err { color: var(--danger); font-size: 13px; margin-top: 8px; }
+    .section-title { color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    footer { text-align: center; margin-top: 28px; color: var(--muted); font-size: 11.5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="badge">OFFLINE ANDROID ERP • V2.2</div>
+      <h1>DUNDRI VOICE BILL</h1>
+      <p class="sub">Bolkar bill banayein, UPI QR dikhayein, Udhaar Khata, Stock aur GST report sab ek hi Android app mein.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Kya-Kya Milega (No Monthly Fee)</div>
+      <ul class="feats">
+        <li>Hindi / Hinglish Voice Billing (Rate × Qty)</li>
+        <li>Auto Unit Conversion (kg / g / pkt / dozen)</li>
+        <li>Dynamic UPI QR Code (Exact Bill Amount)</li>
+        <li>Partial Payment & Udhaar Khata (Auto-Remove)</li>
+        <li>Purchase Entry (Katta/Carton → Stock)</li>
+        <li>Low Stock, Expiry, Top & Dead Stock Alerts</li>
+        <li>Daily / Monthly / Quarterly / Yearly Charts</li>
+        <li>CA-ready GST Summary PDF + CSV Exports</li>
+        <li>Royal Navy & Gold PDF + WhatsApp Share</li>
+        <li>100% Offline SQLite Data + JSON Backup</li>
+      </ul>
+      <p class="muted" style="margin-top:10px;">Android 7.0+ (Vivo, Oppo, Realme, Redmi, Samsung, OnePlus आदि). iPhone par nahi chalta. Offline Hindi voice ke liye phone mein Google Hindi pack hona chahiye.</p>
+    </div>
+
+    <div class="card price-card">
+      <div class="badge" style="margin-bottom:6px;">LAUNCH OFFER • LIMITED SLOTS</div>
+      <div class="mrp">MRP ₹1,499</div>
+      <div class="price">₹599</div>
+      <div class="price-note">One-Time Payment • 1 Android Phone • Future Updates FREE</div>
+
+      <label for="shopName">Shop Name (दुकान का नाम)</label>
+      <input id="shopName" type="text" placeholder="e.g. Sharma Kirana Store" />
+      <label for="buyerPhone">Mobile Number (10 digits) *</label>
+      <input id="buyerPhone" type="tel" maxlength="13" placeholder="e.g. 9876543210" />
+      <label for="buyerEmail">Email (License Key & Download link email par milega) *</label>
+      <input id="buyerEmail" type="email" placeholder="e.g. shop@gmail.com" />
+
+      <button class="btn btn-gold" id="buyBtn" onclick="startCheckout()">BUY NOW — ₹599</button>
+      <div id="buyErr" class="err"></div>
+
+      <div id="resultBox" class="result-box">
+        <div style="color:#2DD4BF;font-weight:800;font-size:15px;">Payment Verified! 🎉</div>
+        <p class="muted" style="margin-top:4px;">Yeh aapki unique License Key hai (email par bhi bhej di gayi hai):</p>
+        <div id="keyText" class="key-box"></div>
+        <button class="btn btn-outline" onclick="copyKey()" style="margin-top:4px;">Copy License Key</button>
+        <a id="downloadLink" class="btn btn-gold" href="#" target="_blank" rel="noopener">⬇ DOWNLOAD APK (Latest Version)</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Already Bought? Download Free Update / Claim Key</div>
+      <p class="muted">Agar payment ke baad browser band ho gaya ho, ya naya update download karna ho:</p>
+
+      <label for="claimInput">Enter License Key (DUNDRI-...) OR Razorpay Payment ID (pay_...)</label>
+      <input id="claimInput" type="text" placeholder="DUNDRI-XXXX-XXXX-XXXX  ya  pay_XXXXXXXX" />
+      <button class="btn btn-outline" onclick="claimOrUpdate()">VERIFY & GET DOWNLOAD LINK</button>
+      <div id="claimErr" class="err"></div>
+      <div id="claimOk" class="result-box">
+        <div id="claimMsg" style="color:#2DD4BF;font-weight:700;"></div>
+        <div id="claimKey" class="key-box" style="display:none;"></div>
+        <a id="claimDl" class="btn btn-gold" href="#" target="_blank" rel="noopener">⬇ DOWNLOAD LATEST APK</a>
+      </div>
+    </div>
+
+    <footer>
+      Need help or changed your phone? <a id="waSupport" href="#" style="color:#F5C542;font-weight:700;">WhatsApp Support</a><br/>
+      Powered by DUNDRI VOICE BILLING
+    </footer>
+  </div>
+
+  <script>
+    // ===== REPLACE THESE 3 VALUES BEFORE PUBLISHING ON GITHUB PAGES / CLOUDFLARE PAGES =====
+    const API_URL = "https://script.google.com/macros/s/AKfycbwp55-4R4qs6Q5FAsqfYpir4MR9NG81-siyP2XnculISBTJDh9ow5UUm-0bDGZeimDEig/exec";
+    const RAZORPAY_KEY_ID = "rzp_test_UCfUVP3S22s0lM"; // rzp_live_... (ONLY Key ID, NEVER Secret!)
+    const AMOUNT_PAISE = 59900; // Rs 599
+    const SUPPORT_WHATSAPP = "919857185819";
+
+    document.getElementById("waSupport").href =
+      "https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + encodeURIComponent("Namaste, mujhe DUNDRI VOICE BILL license support chahiye.");
+
+    function showErr(id, msg) {
+      document.getElementById(id).textContent = msg || "";
+    }
+
+    function startCheckout() {
+      showErr("buyErr", "");
+      if (API_URL.includes("REPLACE_WITH_") || RAZORPAY_KEY_ID.includes("REPLACE_WITH_")) {
+        showErr("buyErr", "Admin notice: API_URL aur RAZORPAY_KEY_ID set karein.");
+        return;
+      }
+      const shop = document.getElementById("shopName").value.trim();
+      const phone = document.getElementById("buyerPhone").value.trim();
+      const email = document.getElementById("buyerEmail").value.trim();
+      if (phone.replace(/[^0-9]/g, "").length < 10) {
+        showErr("buyErr", "Sahi 10-digit Mobile Number dalein.");
+        return;
+      }
+      if (!email || email.indexOf("@") < 1) {
+        showErr("buyErr", "Sahi Email dalein (License Key backup ke liye).");
+        return;
+      }
+      const btn = document.getElementById("buyBtn");
+      btn.disabled = true;
+      btn.textContent = "Opening Razorpay...";
+
+      const options = {
+        key: RAZORPAY_KEY_ID,
+        amount: AMOUNT_PAISE,
+        currency: "INR",
+        name: "DUNDRI VOICE BILL",
+        description: "Lifetime License (1 Phone + Free Updates)",
+        prefill: { name: shop, email: email, contact: phone },
+        notes: { shop_name: shop },
+        theme: { color: "#102852" },
+        handler: async function (response) {
+          btn.textContent = "Verifying payment...";
+          try {
+            const url = API_URL + "?action=claim"
+              + "&payment_id=" + encodeURIComponent(response.razorpay_payment_id)
+              + "&mobile=" + encodeURIComponent(phone)
+              + "&email=" + encodeURIComponent(email)
+              + "&shop=" + encodeURIComponent(shop);
+            const r = await fetch(url);
+            const data = await r.json();
+            if (!data.ok) {
+              showErr("buyErr", (data.message || "Verify error") + " | Payment ID: " + response.razorpay_payment_id);
+            } else {
+              document.getElementById("keyText").textContent = data.license_key;
+              document.getElementById("downloadLink").href = data.download_url;
+              document.getElementById("downloadLink").textContent = "⬇ DOWNLOAD APK (V" + (data.version_name || "Latest") + ")";
+              document.getElementById("resultBox").style.display = "block";
+              btn.style.display = "none";
+              return;
+            }
+          } catch (e) {
+            showErr("buyErr", "Network error! Payment ID save rakhein: " + response.razorpay_payment_id + " — neeche claim box mein dalein.");
+          }
+          btn.disabled = false;
+          btn.textContent = "BUY NOW — ₹599";
+        },
+        modal: {
+          ondismiss: function () {
+            btn.disabled = false;
+            btn.textContent = "BUY NOW — ₹599";
+          }
+        }
+      };
+      const rzp = new Razorpay(options);
+      rzp.on("payment.failed", function (resp) {
+        showErr("buyErr", "Payment failed: " + (resp.error && resp.error.description ? resp.error.description : "Try again"));
+        btn.disabled = false;
+        btn.textContent = "BUY NOW — ₹599";
+      });
+      rzp.open();
+    }
+
+    function copyKey() {
+      const k = document.getElementById("keyText").textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(k);
+      alert("License Key copied: " + k);
+    }
+
+    async function claimOrUpdate() {
+      showErr("claimErr", "");
+      document.getElementById("claimOk").style.display = "none";
+      const val = document.getElementById("claimInput").value.trim();
+      if (!val) { showErr("claimErr", "License Key ya Payment ID dalein."); return; }
+      try {
+        let url;
+        if (val.startsWith("pay_")) {
+          url = API_URL + "?action=claim&payment_id=" + encodeURIComponent(val);
+        } else {
+          url = API_URL + "?action=get_download&key=" + encodeURIComponent(val);
+        }
+        const r = await fetch(url);
+        const data = await r.json();
+        if (!data.ok) {
+          showErr("claimErr", data.message || "Verify nahi hua.");
+          return;
+        }
+        document.getElementById("claimMsg").textContent = data.message || "Verified! Free update download karein.";
+        const keyEl = document.getElementById("claimKey");
+        if (data.license_key) {
+          keyEl.textContent = data.license_key;
+          keyEl.style.display = "block";
+        } else {
+          keyEl.style.display = "none";
+        }
+        document.getElementById("claimDl").href = data.apk_url || data.download_url;
+        document.getElementById("claimDl").textContent = "⬇ DOWNLOAD APK (V" + (data.version_name || "Latest") + ")";
+        document.getElementById("claimOk").style.display = "block";
+      } catch (e) {
+        showErr("claimErr", "Server error: " + e.message);
+      }
+    }
+  </script>
+</body>
+</html>
