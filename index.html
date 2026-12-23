@@ -3,320 +3,1028 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DUNDRI VOICE BILL — Offline Smart Shop ERP</title>
+  <title>DUNDRI Voice Bill V2.2 — Happy Bharti Group of Company</title>
+  <meta name="description" content="Bolkar bill banayein, exact amount UPI QR dikhayein, Udhaar Khata, Stock aur GST report — DUNDRI Voice Bill by Happy Bharti Group of Company." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     :root {
-      --bg: #040B1A;
-      --navy: #0B1A36;
-      --hero: #102852;
-      --gold: #F5C542;
-      --gold-l: #FFE07D;
-      --teal: #2DD4BF;
-      --text: #F5F7FC;
-      --muted: #B0C2DC;
-      --border: rgba(245, 197, 66, 0.38);
-      --danger: #FCA5A5;
+      --bg-obsidian: #05070B;
+      --bg-navy: #0A1426;
+      --bg-card: rgba(12, 22, 42, 0.78);
+      --gold-light: #FDE69A;
+      --gold: #E5B93A;
+      --gold-deep: #B8860B;
+      --gold-grad: linear-gradient(135deg, #FCE38A 0%, #E5B93A 48%, #B8860B 100%);
+      --gold-border: rgba(229, 185, 58, 0.32);
+      --gold-glow: 0 0 38px rgba(229, 185, 58, 0.22);
+      --text-main: #F8F5EE;
+      --text-muted: #A9B4C9;
+      --success: #34D399;
+      --danger: #F87171;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #102852 0%, #040B1A 55%);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      padding: 20px 14px 48px;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(229, 185, 58, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(20, 56, 118, 0.24), transparent 42%),
+        var(--bg-obsidian);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    .brand { text-align: center; padding: 18px 0 12px; }
-    .badge {
-      display: inline-block;
-      border: 1px solid var(--gold);
-      color: var(--gold-l);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      padding: 5px 14px;
-      border-radius: 99px;
-      margin-bottom: 12px;
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px clamp(16px, 4vw, 52px);
+      background: rgba(5, 7, 11, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(229, 185, 58, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      gap: 2px;
+      line-height: 1.1;
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 10px rgba(229, 185, 58, 0.35));
+    }
+
+    .brand-company {
+      font-family: 'Cinzel', serif;
+      font-size: 0.56rem;
       font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      text-align: center;
+      white-space: nowrap;
     }
-    h1 { font-size: 30px; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 14px; }
-    .card {
-      background: var(--navy);
-      border: 1px solid var(--border);
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: 0.22s ease;
+    }
+
+    .nav-link:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: var(--gold-grad);
+      color: #090C12;
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(229, 185, 58, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(229, 185, 58, 0.42);
+    }
+
+    /* ===== HERO BANNER + CHECKOUT ===== */
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: clamp(18px, 3vw, 32px) clamp(14px, 4vw, 28px) clamp(32px, 5vw, 56px);
+    }
+
+    .hero-banner-frame {
+      width: 100%;
+      border-radius: clamp(16px, 2.5vw, 26px);
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid rgba(229, 185, 58, 0.34);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78), var(--gold-glow);
+      margin-bottom: clamp(24px, 3.5vw, 38px);
+    }
+
+    .hero-banner-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+
+    .hero-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(229, 185, 58, 0.12);
+      border: 1px solid rgba(229, 185, 58, 0.38);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(229, 185, 58, 0.25);
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4.1vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title .gold {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+      color: #D7DFEE;
+      margin-bottom: 22px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: rgba(10, 20, 38, 0.85);
+      border: 1px solid rgba(229, 185, 58, 0.24);
+      color: #F2EADB;
+    }
+
+    .pill svg { width: 15px; height: 15px; color: var(--gold); flex-shrink: 0; }
+
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
       border-radius: 16px;
-      padding: 18px;
-      margin-top: 16px;
+      background: rgba(229, 185, 58, 0.06);
+      border: 1px solid rgba(229, 185, 58, 0.2);
+      max-width: 560px;
     }
-    .price-card {
-      background: linear-gradient(160deg, var(--hero), #061024);
-      border: 1.5px solid var(--gold);
+
+    .trust-logo-mini {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .trust-logo-mini img {
+      height: 36px;
+      width: auto;
+      mix-blend-mode: lighten;
+    }
+
+    .trust-strip-text {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+    }
+
+    .trust-strip-text strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== CHECKOUT CARD ===== */
+    .checkout-card {
+      background: linear-gradient(160deg, rgba(14, 24, 46, 0.94), rgba(7, 11, 20, 0.96));
+      border: 1px solid rgba(229, 185, 58, 0.45);
+      border-radius: 26px;
+      padding: clamp(22px, 3vw, 30px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), var(--gold-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .checkout-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--gold-grad);
+    }
+
+    .offer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .offer-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(229, 185, 58, 0.16);
+      border: 1px solid rgba(229, 185, 58, 0.42);
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .test-note {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: #6EE7B7;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .mrp {
+      color: var(--text-muted);
+      font-size: 1rem;
+      text-decoration: line-through;
+    }
+
+    .price {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .price-meta {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(229, 185, 58, 0.16);
+    }
+
+    .field { margin-bottom: 12px; }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #E2D6B8;
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 185, 58, 0.24);
+      background: rgba(5, 9, 18, 0.88);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input::placeholder { color: #64748B; }
+
+    .field input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(229, 185, 58, 0.16);
+    }
+
+    .btn-gold {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #090C12;
+      background: var(--gold-grad);
+      box-shadow: 0 10px 28px rgba(229, 185, 58, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(229, 185, 58, 0.48);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(229, 185, 58, 0.08);
+      border: 1px solid rgba(229, 185, 58, 0.45);
+      transition: 0.2s ease;
+    }
+
+    .btn-outline:hover { background: rgba(229, 185, 58, 0.16); }
+
+    .secure-line {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .msg {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .msg.err {
+      display: block;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      color: #FCA5A5;
+    }
+
+    .msg.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #A7F3D0;
+    }
+
+    .key-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(5, 7, 11, 0.88);
+      border: 1px dashed var(--gold);
+      color: var(--gold-light);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+      user-select: all;
+    }
+
+    .dl-btn {
+      display: none;
+      margin-top: 10px;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10B981, #047857);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: clamp(38px, 6vw, 72px) clamp(14px, 4vw, 28px);
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .sec-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #FFFFFF, #E5D4A1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sec-sub { color: var(--text-muted); font-size: 0.96rem; }
+
+    /* ===== FEATURE CARDS ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 18px;
+    }
+
+    .feat-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(229, 185, 58, 0.18);
+      border-radius: 20px;
+      padding: 22px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .feat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229, 185, 58, 0.5);
+    }
+
+    .feat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: rgba(229, 185, 58, 0.12);
+      border: 1px solid rgba(229, 185, 58, 0.34);
+      color: var(--gold-light);
+    }
+
+    .feat-icon svg { width: 22px; height: 22px; }
+
+    .feat-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #FBF7EC;
+    }
+
+    .feat-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .compat-bar {
+      max-width: 920px;
+      margin: 26px auto 0;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(229, 185, 58, 0.06);
+      border: 1px solid rgba(229, 185, 58, 0.2);
+      text-align: center;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+    }
+
+    /* ===== CLAIM CARD ===== */
+    .claim-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: linear-gradient(155deg, rgba(12, 22, 42, 0.94), rgba(7, 10, 18, 0.96));
+      border: 1px solid var(--gold-border);
+      border-radius: 26px;
+      padding: clamp(24px, 4vw, 38px);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
       text-align: center;
     }
-    .mrp { color: var(--muted); text-decoration: line-through; font-size: 15px; }
-    .price { font-size: 40px; font-weight: 800; color: var(--gold); margin: 2px 0; }
-    .price-note { font-size: 12.5px; color: var(--teal); font-weight: 600; margin-bottom: 14px; }
-    ul.feats { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 8px; }
-    @media (max-width: 560px) { ul.feats { grid-template-columns: 1fr; } }
-    ul.feats li { font-size: 13.5px; color: var(--text); }
-    ul.feats li::before { content: "✓ "; color: var(--teal); font-weight: 800; }
-    label { display: block; text-align: left; font-size: 12px; color: var(--gold-l); font-weight: 700; margin: 10px 0 4px; }
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #2C446C;
-      background: #061023;
-      color: var(--text);
-      font-size: 14.5px;
+
+    .claim-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .claim-row input {
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(229, 185, 58, 0.3);
+      background: rgba(5, 8, 15, 0.92);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
       outline: none;
     }
-    input:focus { border-color: var(--gold); }
-    .btn {
-      width: 100%;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 14px;
-      text-decoration: none;
-      display: inline-block;
+
+    .claim-row input:focus { border-color: var(--gold); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid rgba(229, 185, 58, 0.16);
+      padding: 36px 16px 46px;
       text-align: center;
+      background: #04060A;
+      color: var(--text-muted);
+      font-size: 0.86rem;
     }
-    .btn-gold {
-      background: linear-gradient(90deg, #FFE07D, #E1A626, #BA7D0E);
-      color: #061022;
+
+    .footer-brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
     }
-    .btn-outline {
-      background: #091834;
-      color: var(--gold-l);
-      border: 1px solid var(--gold);
+
+    .footer-brand img {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 12px rgba(229, 185, 58, 0.32));
     }
-    .result-box {
-      display: none;
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #082A30;
-      border: 1.5px solid var(--teal);
-      text-align: center;
-    }
-    .key-box {
-      font-family: monospace;
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--gold);
-      background: #040B1A;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px dashed var(--gold);
-      margin: 10px 0;
+
+    .footer-company {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
-      word-break: break-all;
+      color: var(--gold-light);
     }
-    .err { color: var(--danger); font-size: 13px; margin-top: 8px; }
-    .section-title { color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
-    .muted { color: var(--muted); font-size: 12px; }
-    footer { text-align: center; margin-top: 28px; color: var(--muted); font-size: 11.5px; }
+
+    footer a {
+      color: var(--gold-light);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-link { display: none; }
+      .claim-row { grid-template-columns: 1fr; }
+      .brand img { height: 38px; }
+      .brand-company { font-size: 0.48rem; letter-spacing: 0.05em; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="brand">
-      <div class="badge">OFFLINE ANDROID ERP • V2.2</div>
-      <h1>DUNDRI VOICE BILL</h1>
-      <p class="sub">Bolkar bill banayein, UPI QR dikhayein, Udhaar Khata, Stock aur GST report sab ek hi Android app mein.</p>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a class="brand" href="#top">
+      <img src="dundri-logo.jpg" alt="DUNDRI Crown Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='dundri-logo.png';}else{this.style.display='none';}" />
+      <span class="brand-company">Happy Bharti Group of Company</span>
+    </a>
+    <div class="nav-actions">
+      <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#claim">Claim / Update</a>
+      <a class="nav-cta" id="navCta" href="#checkout">Buy Now — ₹1</a>
+    </div>
+  </nav>
+
+  <!-- HERO + CHECKOUT -->
+  <header class="hero" id="top">
+    <div class="hero-banner-frame">
+      <img src="hero.png" alt="Indian female kirana shopkeeper using DUNDRI Voice Bill app with Happy Bharti Group of Company logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='hero.jpg';}" />
     </div>
 
-    <div class="card">
-      <div class="section-title">Kya-Kya Milega (No Monthly Fee)</div>
-      <ul class="feats">
-        <li>Hindi / Hinglish Voice Billing (Rate × Qty)</li>
-        <li>Auto Unit Conversion (kg / g / pkt / dozen)</li>
-        <li>Dynamic UPI QR Code (Exact Bill Amount)</li>
-        <li>Partial Payment & Udhaar Khata (Auto-Remove)</li>
-        <li>Purchase Entry (Katta/Carton → Stock)</li>
-        <li>Low Stock, Expiry, Top & Dead Stock Alerts</li>
-        <li>Daily / Monthly / Quarterly / Yearly Charts</li>
-        <li>CA-ready GST Summary PDF + CSV Exports</li>
-        <li>Royal Navy & Gold PDF + WhatsApp Share</li>
-        <li>100% Offline SQLite Data + JSON Backup</li>
-      </ul>
-      <p class="muted" style="margin-top:10px;">Android 7.0+ (Vivo, Oppo, Realme, Redmi, Samsung, OnePlus आदि). iPhone par nahi chalta. Offline Hindi voice ke liye phone mein Google Hindi pack hona chahiye.</p>
-    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-logo-badge">
+          <span class="dot-pulse"></span>
+          OFFLINE ANDROID ERP • V2.2
+        </div>
 
-    <div class="card price-card">
-      <div class="badge" style="margin-bottom:6px;">LAUNCH OFFER • LIMITED SLOTS</div>
-      <div class="mrp">MRP ₹1,499</div>
-      <div class="price">₹599</div>
-      <div class="price-note">One-Time Payment • 1 Android Phone • Future Updates FREE</div>
+        <h1 class="hero-title">
+          Aapki Dukaan Ka
+          <span class="gold">Royal AI Voice Munim</span>
+        </h1>
 
-      <label for="shopName">Shop Name (दुकान का नाम)</label>
-      <input id="shopName" type="text" placeholder="e.g. Sharma Kirana Store" />
-      <label for="buyerPhone">Mobile Number (10 digits) *</label>
-      <input id="buyerPhone" type="tel" maxlength="13" placeholder="e.g. 9876543210" />
-      <label for="buyerEmail">Email (License Key & Download link email par milega) *</label>
-      <input id="buyerEmail" type="email" placeholder="e.g. shop@gmail.com" />
+        <p class="hero-sub">
+          Bolkar bill banayein, exact amount UPI QR dikhayein, Udhaar Khata, Stock aur CA-ready GST report — sab ek hi luxury Android app mein, bina kisi monthly fee ke.
+        </p>
 
-      <button class="btn btn-gold" id="buyBtn" onclick="startCheckout()">BUY NOW — ₹599</button>
-      <div id="buyErr" class="err"></div>
+        <div class="hero-pills">
+          <div class="pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            Hindi / Hinglish Voice
+          </div>
+          <div class="pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dynamic UPI QR
+          </div>
+          <div class="pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Offline SQLite Data
+          </div>
+          <div class="pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Future Updates FREE
+          </div>
+        </div>
 
-      <div id="resultBox" class="result-box">
-        <div style="color:#2DD4BF;font-weight:800;font-size:15px;">Payment Verified! 🎉</div>
-        <p class="muted" style="margin-top:4px;">Yeh aapki unique License Key hai (email par bhi bhej di gayi hai):</p>
-        <div id="keyText" class="key-box"></div>
-        <button class="btn btn-outline" onclick="copyKey()" style="margin-top:4px;">Copy License Key</button>
-        <a id="downloadLink" class="btn btn-gold" href="#" target="_blank" rel="noopener">⬇ DOWNLOAD APK (Latest Version)</a>
+        <div class="trust-strip">
+          <div class="trust-logo-mini">
+            <img src="dundri-logo.jpg" alt="DUNDRI Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='dundri-logo.png';}else{this.style.display='none';}" />
+          </div>
+          <div class="trust-strip-text">
+            <strong>Happy Bharti Group of Company</strong>
+            One-time license • Direct APK download • WhatsApp support
+          </div>
+        </div>
       </div>
+
+      <!-- CHECKOUT CARD -->
+      <aside class="checkout-card" id="checkout">
+        <div class="offer-strip">
+          <span class="offer-badge" id="offerBadge">LIVE TEST • LIMITED</span>
+          <span class="test-note" id="testNote">Razorpay Live</span>
+        </div>
+
+        <div class="price-row">
+          <span class="mrp">MRP ₹1,499</span>
+          <div class="price" id="priceDisplay">₹1</div>
+        </div>
+        <div class="price-meta">
+          One-Time Payment • 1 Android Phone • Future Updates FREE
+        </div>
+
+        <div class="field">
+          <label for="shopName">Shop Name (दुकान का नाम)</label>
+          <input id="shopName" type="text" placeholder="e.g., Sharma Kirana Store" autocomplete="organization" />
+        </div>
+
+        <div class="field">
+          <label for="buyerPhone">Mobile Number (10 digits) *</label>
+          <input id="buyerPhone" type="tel" maxlength="13" placeholder="e.g., 9876543210" autocomplete="tel" />
+        </div>
+
+        <div class="field">
+          <label for="buyerEmail">Email (License Key & Download link) *</label>
+          <input id="buyerEmail" type="email" placeholder="e.g., dukan@gmail.com" autocomplete="email" />
+        </div>
+
+        <button class="btn-gold" id="buyBtn" onclick="startCheckout()">BUY NOW — ₹1</button>
+        <div class="secure-line">🔒 Secured by Razorpay • Instant License Key & APK Download</div>
+
+        <div class="msg" id="buyErr"></div>
+        <div class="msg" id="buyOk"></div>
+        <a class="dl-btn" id="buyDl" href="#" target="_blank" rel="noopener">⬇ DOWNLOAD APK (V2.2)</a>
+      </aside>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="sec-head">
+      <div class="sec-kicker">Everything In One App</div>
+      <h2 class="sec-title">Kya-Kya Milega (No Monthly Fee)</h2>
+      <p class="sec-sub">Chhoti kirana dukaan se lekar wholesale store tak — har roz ka hisaab ab tezi aur bharose ke saath.</p>
     </div>
 
-    <div class="card">
-      <div class="section-title">Already Bought? Download Free Update / Claim Key</div>
-      <p class="muted">Agar payment ke baad browser band ho gaya ho, ya naya update download karna ho:</p>
+    <div class="features-grid">
+      <article class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
+        <h3>Hindi / Hinglish Voice Billing</h3>
+        <p>Sirf bolkar item, rate × qty bolo — bill turant ready ho jata hai.</p>
+      </article>
 
-      <label for="claimInput">Enter License Key (DUNDRI-...) OR Razorpay Payment ID (pay_...)</label>
-      <input id="claimInput" type="text" placeholder="DUNDRI-XXXX-XXXX-XXXX  ya  pay_XXXXXXXX" />
-      <button class="btn btn-outline" onclick="claimOrUpdate()">VERIFY & GET DOWNLOAD LINK</button>
-      <div id="claimErr" class="err"></div>
-      <div id="claimOk" class="result-box">
-        <div id="claimMsg" style="color:#2DD4BF;font-weight:700;"></div>
-        <div id="claimKey" class="key-box" style="display:none;"></div>
-        <a id="claimDl" class="btn btn-gold" href="#" target="_blank" rel="noopener">⬇ DOWNLOAD LATEST APK</a>
+      <article class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg></div>
+        <h3>Auto Unit Conversion</h3>
+        <p>kg / g / pkt / dozen sabka exact calculation bina calculator galti ke.</p>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <h3>Dynamic UPI QR Code</h3>
+        <p>Har bill ke exact amount ka QR screen par dikhao aur payment fast lo.</p>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h3>Partial Payment & Udhaar Khata</h3>
+        <p>Aadha cash, aadha udhaar track karo — payment clear hote hi auto-remove.</p>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <h3>Purchase Entry → Stock</h3>
+        <p>Katta ya carton kharid entry daalo, loose retail stock apne-aap update hoga.</p>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <h3>Low Stock & Expiry Alerts</h3>
+        <p>Khatam hone wala maal, expiry date, top-selling aur dead stock ek nazar mein.</p>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <h3>Sales & Profit Charts</h3>
+        <p>Daily, Monthly, Quarterly aur Yearly growth charts seedha phone par.</p>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <h3>CA-Ready GST Summary + CSV</h3>
+        <p>CA ko bhejne ke liye clean GST summary PDF aur Excel-ready CSV export.</p>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+        <h3>Royal Navy & Gold PDF</h3>
+        <p>Premium branded invoice PDF 1 click mein customer ke WhatsApp par bhejo.</p>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <h3>Offline SQLite + Backup</h3>
+        <p>Aapka data aapke phone mein safe — JSON backup & restore ke saath.</p>
+      </article>
+    </div>
+
+    <div class="compat-bar">
+      <strong>Device Compatibility:</strong> Android 7.0+ (Vivo, Oppo, Realme, Redmi, Samsung, OnePlus आदि). iPhone par nahi chalta. Offline Hindi voice ke liye phone mein Google Hindi pack hona chahiye.
+    </div>
+  </section>
+
+  <!-- CLAIM / UPDATE SECTION -->
+  <section class="section" id="claim" style="padding-top: 8px;">
+    <div class="claim-card">
+      <div class="sec-kicker">Already a Customer?</div>
+      <h2 class="sec-title" style="font-size: clamp(1.45rem, 2.6vw, 2rem);">Claim Key / Download Free Update</h2>
+      <p class="sec-sub">Agar payment ke baad browser band ho gaya ho, ya naya V2.2 update download karna ho:</p>
+
+      <div class="claim-row">
+        <input id="claimInput" type="text" placeholder="Enter License Key (DUNDRI-...) OR Payment ID (pay_...)" />
+        <button class="btn-outline" id="claimBtn" onclick="claimOrDownload()" style="width:auto; white-space:nowrap;">VERIFY & GET LINK</button>
       </div>
-    </div>
 
-    <footer>
-      Need help or changed your phone? <a id="waSupport" href="#" style="color:#F5C542;font-weight:700;">WhatsApp Support</a><br/>
-      Powered by DUNDRI VOICE BILLING
-    </footer>
-  </div>
+      <div class="msg" id="claimErr"></div>
+      <div class="msg" id="claimOk"></div>
+      <a class="dl-btn" id="claimDl" href="#" target="_blank" rel="noopener">⬇ DOWNLOAD APK (LATEST)</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <img src="dundri-logo.jpg" alt="DUNDRI Crown Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='dundri-logo.png';}else{this.style.display='none';}" />
+      <div class="footer-company">Happy Bharti Group of Company</div>
+    </div>
+    <p style="margin-bottom:8px;">
+      Need help or changed your phone? <a id="waSupport" href="#" target="_blank" rel="noopener">WhatsApp Support</a>
+    </p>
+    <p>Powered by <strong>DUNDRI VOICE BILLING</strong></p>
+  </footer>
 
   <script>
-    // ===== REPLACE THESE 3 VALUES BEFORE PUBLISHING ON GITHUB PAGES / CLOUDFLARE PAGES =====
-    const API_URL = "https://script.google.com/macros/s/AKfycbwp55-4R4qs6Q5FAsqfYpir4MR9NG81-siyP2XnculISBTJDh9ow5UUm-0bDGZeimDEig/exec";
-    const RAZORPAY_KEY_ID = "rzp_live_UCdmVPalChcCNK"; // rzp_live_... (ONLY Key ID, NEVER Secret!)
-    const AMOUNT_PAISE = 59900; // Rs 599
+    // ===== CONFIGURATION =====
+    const API_URL = "https://script.google.com/macros/s/AKfycbxuCysKKoy990Gqypm2amiw73FVmcHwpwiXKu8hFipNztMhg8rgDTpngyfsGNt4QQiQ/exec";
+    const RAZORPAY_KEY_ID = "rzp_live_UCdmVPalChcCNK"; // Step 4 mein PowerShell ise auto-fill karega (Secret kabhi mat dalna)
+    const AMOUNT_PAISE = 100; // 100 = ₹1 (Live test). Test pass hone ke baad 59900 (= ₹599) kar dena!
     const SUPPORT_WHATSAPP = "919857185819";
+
+    const RUPEES = Math.round(AMOUNT_PAISE / 100);
+    const BTN_LABEL = "BUY NOW — ₹" + RUPEES;
+    document.getElementById("priceDisplay").textContent = "₹" + RUPEES;
+    document.getElementById("buyBtn").textContent = BTN_LABEL;
+    document.getElementById("navCta").textContent = "Buy Now — ₹" + RUPEES;
+    if (AMOUNT_PAISE >= 59900) {
+      document.getElementById("offerBadge").textContent = "LAUNCH OFFER • LIMITED SLOTS";
+      document.getElementById("testNote").textContent = "Official Live Release";
+    }
 
     document.getElementById("waSupport").href =
       "https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + encodeURIComponent("Namaste, mujhe DUNDRI VOICE BILL license support chahiye.");
 
-    function showErr(id, msg) {
-      document.getElementById(id).textContent = msg || "";
+    function showMsg(id, type, html) {
+      const el = document.getElementById(id);
+      el.className = "msg " + type;
+      el.innerHTML = html;
+    }
+
+    function clearMsg(id) {
+      const el = document.getElementById(id);
+      el.className = "msg";
+      el.innerHTML = "";
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
     }
 
     function startCheckout() {
-      showErr("buyErr", "");
+      clearMsg("buyErr");
+      clearMsg("buyOk");
+      document.getElementById("buyDl").style.display = "none";
+
       if (API_URL.includes("REPLACE_WITH_") || RAZORPAY_KEY_ID.includes("REPLACE_WITH_")) {
-        showErr("buyErr", "Admin notice: API_URL aur RAZORPAY_KEY_ID set karein.");
+        showMsg("buyErr", "err", "Admin notice: API_URL aur RAZORPAY_KEY_ID set karein.");
         return;
       }
+
       const shop = document.getElementById("shopName").value.trim();
       const phone = document.getElementById("buyerPhone").value.trim();
       const email = document.getElementById("buyerEmail").value.trim();
+
       if (phone.replace(/[^0-9]/g, "").length < 10) {
-        showErr("buyErr", "Sahi 10-digit Mobile Number dalein.");
+        showMsg("buyErr", "err", "Kripya sahi 10-digit mobile number dalein.");
         return;
       }
-      if (!email || email.indexOf("@") < 1) {
-        showErr("buyErr", "Sahi Email dalein (License Key backup ke liye).");
+      if (!email || !email.includes("@")) {
+        showMsg("buyErr", "err", "Kripya valid email address dalein.");
         return;
       }
+
       const btn = document.getElementById("buyBtn");
       btn.disabled = true;
       btn.textContent = "Opening Razorpay...";
 
-      const options = {
+      const rzp = new Razorpay({
         key: RAZORPAY_KEY_ID,
         amount: AMOUNT_PAISE,
         currency: "INR",
         name: "DUNDRI VOICE BILL",
-        description: "Lifetime License (1 Phone + Free Updates)",
-        prefill: { name: shop, email: email, contact: phone },
-        notes: { shop_name: shop },
-        theme: { color: "#102852" },
+        description: "DUNDRI Voice Bill V2.2 — Happy Bharti Group of Company",
+        prefill: { name: shop || "DUNDRI Customer", email: email, contact: phone },
+        theme: { color: "#E5B93A" },
         handler: async function (response) {
-          btn.textContent = "Verifying payment...";
+          btn.textContent = "Generating License Key...";
           try {
             const url = API_URL + "?action=claim"
               + "&payment_id=" + encodeURIComponent(response.razorpay_payment_id)
-              + "&mobile=" + encodeURIComponent(phone)
-              + "&email=" + encodeURIComponent(email)
-              + "&shop=" + encodeURIComponent(shop);
-            const r = await fetch(url);
-            const data = await r.json();
-            if (!data.ok) {
-              showErr("buyErr", (data.message || "Verify error") + " | Payment ID: " + response.razorpay_payment_id);
+              + "&shop=" + encodeURIComponent(shop)
+              + "&phone=" + encodeURIComponent(phone)
+              + "&email=" + encodeURIComponent(email);
+            const res = await fetch(url);
+            const data = await res.json();
+            const key = data.license_key || data.key || "";
+            const dl = data.apk_url || data.download_url || "";
+            if ((data.ok || data.success) && key) {
+              showMsg("buyOk", "ok",
+                "Payment Successful! Aapki License Key:<div class=\"key-box\">" + escapeHtml(key) + "</div>"
+                + "Ise screenshot ya copy karke safe rakhein. (Payment ID: " + escapeHtml(response.razorpay_payment_id) + ")"
+              );
+              if (dl) {
+                const a = document.getElementById("buyDl");
+                a.href = dl;
+                a.style.display = "block";
+              }
             } else {
-              document.getElementById("keyText").textContent = data.license_key;
-              document.getElementById("downloadLink").href = data.download_url;
-              document.getElementById("downloadLink").textContent = "⬇ DOWNLOAD APK (V" + (data.version_name || "Latest") + ")";
-              document.getElementById("resultBox").style.display = "block";
-              btn.style.display = "none";
-              return;
+              showMsg("buyErr", "err",
+                "Payment ID: " + escapeHtml(response.razorpay_payment_id)
+                + " — Key verify nahi hui: " + escapeHtml(data.error || data.message || "Neeche Claim section mein try karein.")
+              );
             }
           } catch (e) {
-            showErr("buyErr", "Network error! Payment ID save rakhein: " + response.razorpay_payment_id + " — neeche claim box mein dalein.");
+            showMsg("buyErr", "err",
+              "Payment ho gayi (ID: " + escapeHtml(response.razorpay_payment_id) + "). Internet/verify issue aaya — neeche Claim section mein Payment ID dalein."
+            );
+          } finally {
+            btn.disabled = false;
+            btn.textContent = BTN_LABEL;
           }
-          btn.disabled = false;
-          btn.textContent = "BUY NOW — ₹599";
         },
         modal: {
           ondismiss: function () {
             btn.disabled = false;
-            btn.textContent = "BUY NOW — ₹599";
+            btn.textContent = BTN_LABEL;
           }
         }
-      };
-      const rzp = new Razorpay(options);
-      rzp.on("payment.failed", function (resp) {
-        showErr("buyErr", "Payment failed: " + (resp.error && resp.error.description ? resp.error.description : "Try again"));
-        btn.disabled = false;
-        btn.textContent = "BUY NOW — ₹599";
       });
+
+      rzp.on("payment.failed", function (resp) {
+        btn.disabled = false;
+        btn.textContent = BTN_LABEL;
+        showMsg("buyErr", "err", "Payment fail hui: " + escapeHtml(resp.error && resp.error.description ? resp.error.description : "Dobara try karein."));
+      });
+
       rzp.open();
     }
 
-    function copyKey() {
-      const k = document.getElementById("keyText").textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(k);
-      alert("License Key copied: " + k);
-    }
+    async function claimOrDownload() {
+      clearMsg("claimErr");
+      clearMsg("claimOk");
+      document.getElementById("claimDl").style.display = "none";
 
-    async function claimOrUpdate() {
-      showErr("claimErr", "");
-      document.getElementById("claimOk").style.display = "none";
       const val = document.getElementById("claimInput").value.trim();
-      if (!val) { showErr("claimErr", "License Key ya Payment ID dalein."); return; }
+      if (!val) {
+        showMsg("claimErr", "err", "Kripya License Key (DUNDRI-...) ya Payment ID (pay_...) dalein.");
+        return;
+      }
+
+      const btn = document.getElementById("claimBtn");
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+
       try {
         let url;
-        if (val.startsWith("pay_")) {
+        if (val.toLowerCase().startsWith("pay_")) {
           url = API_URL + "?action=claim&payment_id=" + encodeURIComponent(val);
         } else {
           url = API_URL + "?action=get_download&key=" + encodeURIComponent(val);
         }
-        const r = await fetch(url);
-        const data = await r.json();
-        if (!data.ok) {
-          showErr("claimErr", data.message || "Verify nahi hua.");
-          return;
-        }
-        document.getElementById("claimMsg").textContent = data.message || "Verified! Free update download karein.";
-        const keyEl = document.getElementById("claimKey");
-        if (data.license_key) {
-          keyEl.textContent = data.license_key;
-          keyEl.style.display = "block";
+        const res = await fetch(url);
+        const data = await res.json();
+        const dl = data.apk_url || data.download_url || "";
+        const key = data.license_key || data.key || "";
+
+        if (data.ok || data.success) {
+          let html = "Verified successfully!";
+          if (key) html += "<div class=\"key-box\">" + escapeHtml(key) + "</div>";
+          showMsg("claimOk", "ok", html);
+          if (dl) {
+            const a = document.getElementById("claimDl");
+            a.href = dl;
+            a.style.display = "block";
+          }
         } else {
-          keyEl.style.display = "none";
+          showMsg("claimErr", "err", escapeHtml(data.error || data.message || "Key ya Payment ID verify nahi hui."));
         }
-        document.getElementById("claimDl").href = data.apk_url || data.download_url;
-        document.getElementById("claimDl").textContent = "⬇ DOWNLOAD APK (V" + (data.version_name || "Latest") + ")";
-        document.getElementById("claimOk").style.display = "block";
       } catch (e) {
-        showErr("claimErr", "Server error: " + e.message);
+        showMsg("claimErr", "err", "Network error — kripya thodi der baad dobara try karein.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "VERIFY & GET LINK";
       }
     }
   </script>
