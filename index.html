@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DUNDRI Voice Bill V2.2 — Happy Bharti Group of Company</title>
-  <meta name="description" content="Bolkar bill banayein, exact amount UPI QR dikhayein, Udhaar Khata, Stock aur GST report — DUNDRI Voice Bill by Happy Bharti Group of Company." />
+  <title>DUNDRI Voice Bill V2.2 &amp; Smart Print Pro — Happy Bharti Group of Company</title>
+  <meta name="description" content="DUNDRI Voice Bill (Android Billing ERP) aur DUNDRI Smart Print Pro (Windows Print Shop Software) — Happy Bharti Group of Company." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -562,6 +562,77 @@
       color: #CBD5E1;
     }
 
+    /* ===== FOUNDER CARD ===== */
+    .founder-card {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(155deg, rgba(14, 24, 46, 0.94), rgba(7, 11, 20, 0.96));
+      border: 1px solid rgba(229, 185, 58, 0.4);
+      border-radius: 26px;
+      padding: clamp(22px, 4vw, 34px);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), var(--gold-glow);
+    }
+
+    .founder-img-wrap {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      padding: 4px;
+      background: var(--gold-grad);
+      box-shadow: 0 0 28px rgba(229, 185, 58, 0.3);
+      overflow: hidden;
+    }
+
+    .founder-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      background: #05070B;
+      display: block;
+    }
+
+    .founder-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(229, 185, 58, 0.14);
+      border: 1px solid rgba(229, 185, 58, 0.36);
+      margin-bottom: 10px;
+    }
+
+    .founder-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 800;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .founder-role {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #F8F5EE;
+      margin-bottom: 10px;
+    }
+
+    .founder-bio {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
     /* ===== CLAIM CARD ===== */
     .claim-card {
       max-width: 720px;
@@ -738,6 +809,7 @@
     /* ===== RESPONSIVE ===== */
     @media (max-width: 920px) {
       .hero-grid { grid-template-columns: 1fr; }
+      .founder-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
       .nav-link { display: none; }
       .claim-row { grid-template-columns: 1fr; }
       .brand img { height: 38px; }
@@ -755,6 +827,7 @@
     </a>
     <div class="nav-actions">
       <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#smart-print">Smart Print</a>
       <a class="nav-link" href="#claim">Claim / Update</a>
       <a class="nav-link" href="#policies">Policies</a>
       <a class="nav-cta" id="navCta" href="#checkout">Buy Now — ₹599</a>
@@ -931,6 +1004,84 @@
     </div>
   </section>
 
+  <!-- DUNDRI SMART PRINT (WINDOWS PC) -->
+  <section class="section" id="smart-print" style="padding-top: 24px;">
+    <div style="border-top: 1px solid rgba(229, 185, 58, 0.22); padding-top: 48px;">
+      <div class="sec-head">
+        <div class="sec-kicker">NEW • WINDOWS PC SOFTWARE</div>
+        <h2 class="sec-title">DUNDRI Smart Print (Pro)</h2>
+        <p class="sec-sub">Print Shop, Photocopy, CSC Center aur Cyber Cafe ke liye automated QR ordering &amp; shop-management software.</p>
+      </div>
+
+      <div class="hero-banner-frame">
+        <img src="smart-print-hero.png" alt="Customer scanning DUNDRI Smart Print QR code at a print shop" />
+      </div>
+
+      <div class="hero-grid" style="align-items: start;">
+        <div>
+          <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+            <article class="feat-card">
+              <h3>Unique Shop QR Portal</h3>
+              <p>Grahak QR scan karke phone se direct PDF/Photo upload karega — WhatsApp download ka jhanjhat khatam.</p>
+            </article>
+            <article class="feat-card">
+              <h3>Direct UPI &amp; UTR Verify</h3>
+              <p>Grahak ka paisa seedha aapke bank/UPI mein — bina kisi commission ke.</p>
+            </article>
+            <article class="feat-card">
+              <h3>Auto File Cleanup</h3>
+              <p>Print ya reject hone ke baad bhari files server se apne-aap saaf — fast aur secure.</p>
+            </article>
+            <article class="feat-card">
+              <h3>Dynamic Rate &amp; Reports</h3>
+              <p>B&amp;W, Color aur har service ka rate khud set karein — Sales Report ke saath.</p>
+            </article>
+          </div>
+          <div class="compat-bar" style="margin-top: 16px;">
+            <strong>Compatibility:</strong> Windows 10 / 11 PC • 1-PC Hardware-Bound License • Automated Setup Installer (.exe)
+          </div>
+        </div>
+
+        <aside class="checkout-card" id="smartPrintCheckout">
+          <div class="offer-strip">
+            <span class="offer-badge">WINDOWS PC • PRO EDITION</span>
+            <span class="test-note">Instant Key + .EXE</span>
+          </div>
+
+          <div class="price-row">
+            <span class="mrp">MRP ₹2,499</span>
+            <div class="price" id="spPriceDisplay">₹999</div>
+          </div>
+          <div class="price-meta">
+            One-Time Payment • 1 Windows PC • Instant Digital Delivery
+          </div>
+
+          <div class="field">
+            <label for="spShopName">Print Shop Name (दुकान का नाम)</label>
+            <input id="spShopName" type="text" placeholder="e.g., Z-Tech Print Zone" autocomplete="organization" />
+          </div>
+
+          <div class="field">
+            <label for="spPhone">Mobile Number (10 digits) *</label>
+            <input id="spPhone" type="tel" maxlength="13" placeholder="e.g., 9876543210" autocomplete="tel" />
+          </div>
+
+          <div class="field">
+            <label for="spEmail">Email (License Key &amp; Setup link) *</label>
+            <input id="spEmail" type="email" placeholder="e.g., printshop@gmail.com" autocomplete="email" />
+          </div>
+
+          <button class="btn-gold" id="spBuyBtn" onclick="startSmartPrintCheckout()">BUY SMART PRINT — ₹999</button>
+          <div class="secure-line">🔒 Secured by Razorpay • Same Official Checkout</div>
+
+          <div class="msg" id="spBuyErr"></div>
+          <div class="msg" id="spBuyOk"></div>
+          <a class="dl-btn" id="spBuyDl" href="#" target="_blank" rel="noopener">⬇ DOWNLOAD SETUP (.EXE)</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- CLAIM / UPDATE SECTION -->
   <section class="section" id="claim" style="padding-top: 8px;">
     <div class="claim-card">
@@ -949,12 +1100,29 @@
     </div>
   </section>
 
+  <!-- FOUNDER SECTION -->
+  <section class="section" id="founder" style="padding-top: 8px;">
+    <div class="founder-card">
+      <div class="founder-img-wrap">
+        <img src="founder.jpg" alt="Er. Happy Bharti — Founder & C.E.O., DUNDRI & Z-TECH" />
+      </div>
+      <div>
+        <span class="founder-badge">Developer &amp; Visionary</span>
+        <h2 class="founder-name">Er. Happy Bharti</h2>
+        <div class="founder-role">Founder &amp; C.E.O. • DUNDRI &amp; Z-TECH</div>
+        <p class="founder-bio">
+          Happy Bharti Group of Company ke Founder aur Software Developer — jo Bharat ke chhote dukaanadaron aur print shops ke liye aasaan, offline-first aur bina monthly fee wale automation tools banate hain.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- POLICIES & CONTACT SECTION -->
   <section class="section" id="policies" style="padding-top: 8px;">
     <div class="sec-head" style="margin-bottom: 24px;">
       <div class="sec-kicker">Legal &amp; Support</div>
       <h2 class="sec-title" style="font-size: clamp(1.4rem, 2.5vw, 1.95rem);">Policies &amp; Contact Us</h2>
-      <p class="sec-sub">Transparent terms for DUNDRI Voice Bill V2.2 — operated by Happy Bharti Group of Company.</p>
+      <p class="sec-sub">Transparent terms for DUNDRI Voice Bill V2.2 &amp; DUNDRI Smart Print Pro — operated by Happy Bharti Group of Company.</p>
     </div>
 
     <div class="policies-wrap">
@@ -962,7 +1130,7 @@
       <details class="policy-item" id="pol-contact" open>
         <summary>Contact Us</summary>
         <div class="policy-body">
-          <p>For license activation help, device change requests, payment queries, or technical support for <strong>DUNDRI Voice Bill V2.2</strong>, reach out to us directly:</p>
+          <p>For license activation help, device change requests, payment queries, or technical support, reach out to us directly:</p>
           <div class="contact-grid">
             <div class="contact-box">
               <span>Business Name</span>
@@ -970,7 +1138,7 @@
             </div>
             <div class="contact-box">
               <span>Proprietor / Contact</span>
-              <strong>Rajender Bharti</strong>
+              <strong>Rajender Bharti (Er. Happy Bharti)</strong>
             </div>
             <div class="contact-box">
               <span>Phone / WhatsApp</span>
@@ -992,11 +1160,11 @@
       <details class="policy-item" id="pol-delivery">
         <summary>Digital Delivery Policy (No Physical Shipping)</summary>
         <div class="policy-body">
-          <p><strong>DUNDRI Voice Bill V2.2</strong> is a digital Android software product. No physical item, CD, or parcel is shipped by courier.</p>
+          <p><strong>DUNDRI Voice Bill V2.2</strong> and <strong>DUNDRI Smart Print Pro</strong> are digital software products. No physical item, CD, or parcel is shipped by courier.</p>
           <ul>
-            <li>Immediately after a successful online payment on Razorpay, your unique license key (<code>DUNDRI-...</code>) and direct Android APK download link are displayed on the checkout screen.</li>
-            <li>If your browser closes or network disconnects after payment, enter your Razorpay Payment ID (<code>pay_...</code>) in the <strong>Claim Key / Download Free Update</strong> section above to retrieve your license key and download link.</li>
-            <li>Future V2.x app updates can be downloaded free of cost using your existing active license key.</li>
+            <li>Immediately after a successful online payment on Razorpay, your unique license key and direct download link are displayed on the checkout screen.</li>
+            <li>If your browser closes or network disconnects after payment, enter your Razorpay Payment ID (<code>pay_...</code>) in the <strong>Claim Key / Download Free Update</strong> section above or contact support.</li>
+            <li>Future updates can be downloaded using your existing active license key.</li>
             <li>If you do not receive your key due to a technical delay, please contact us on WhatsApp or email with your Payment ID for manual delivery, typically within 24 hours.</li>
           </ul>
         </div>
@@ -1006,13 +1174,13 @@
       <details class="policy-item" id="pol-refund">
         <summary>Refund &amp; Cancellation Policy</summary>
         <div class="policy-body">
-          <p>Because DUNDRI Voice Bill V2.2 is delivered digitally as a software license key and direct APK download, purchases are generally non-cancellable and non-refundable once the license key has been activated on a device.</p>
+          <p>Because our software products are delivered digitally as a license key and direct download, purchases are generally non-cancellable and non-refundable once the license key has been activated on a device.</p>
           <p>However, you are eligible to request a refund within <strong>7 days of purchase</strong> in the following cases:</p>
           <ul>
             <li><strong>Duplicate payment:</strong> You were accidentally charged more than once for the same license.</li>
-            <li><strong>Non-delivery / Technical failure:</strong> Payment succeeded, no license key was issued, and our support team cannot resolve the delivery or activation issue on a compatible Android 7.0+ device.</li>
+            <li><strong>Non-delivery / Technical failure:</strong> Payment succeeded, no license key was issued, and our support team cannot resolve the delivery or activation issue on a compatible device.</li>
           </ul>
-          <p>To request a refund, email <a href="mailto:dundrionlinestore@gmail.com">dundrionlinestore@gmail.com</a> or message us on WhatsApp at <strong>+91 98571 85819</strong> with your Razorpay Payment ID, mobile number, and issue description. Approved refunds are processed back to the original payment method, typically within <strong>5–7 business days</strong> (exact credit timing depends on your bank/UPI provider).</p>
+          <p>To request a refund, email <a href="mailto:dundrionlinestore@gmail.com">dundrionlinestore@gmail.com</a> or message us on WhatsApp at <strong>+91 98571 85819</strong> with your Razorpay Payment ID, mobile number, and issue description. Approved refunds are processed back to the original payment method, typically within <strong>5–7 business days</strong>.</p>
         </div>
       </details>
 
@@ -1020,14 +1188,12 @@
       <details class="policy-item" id="pol-terms">
         <summary>Terms &amp; Conditions</summary>
         <div class="policy-body">
-          <p>By purchasing or using <strong>DUNDRI Voice Bill V2.2</strong> from <strong>Happy Bharti Group of Company</strong>, you agree to the following terms:</p>
+          <p>By purchasing or using software from <strong>Happy Bharti Group of Company</strong>, you agree to the following terms:</p>
           <ul>
-            <li><strong>One-Time Single-Device License:</strong> Each ₹599 purchase grants a non-transferable license valid for <strong>1 Android phone</strong> (Android 7.0 or higher). The app does not run on iPhone/iOS.</li>
-            <li><strong>Device Change:</strong> If you change or reset your phone, contact support with your license key and registered mobile number/email for assistance with transferring activation.</li>
-            <li><strong>Voice Feature Requirement:</strong> Offline Hindi/Hinglish voice billing depends on your phone's installed Google Hindi speech pack and microphone permissions.</li>
-            <li><strong>Tax &amp; Accounting Responsibility:</strong> While the app provides GST summary PDF and CSV exports, you remain responsible for verifying bills, GST rates, and tax filings with your CA or accountant.</li>
-            <li><strong>Intellectual Property:</strong> All app code, branding, logo, and designs remain the property of Happy Bharti Group of Company. Unauthorized redistribution, cracking, or resale of license keys or the APK is prohibited and may result in license revocation.</li>
-            <li><strong>Pricing &amp; Changes:</strong> The official one-time price is ₹599 (inclusive of applicable charges shown at checkout) and may be updated for future buyers without affecting previously issued active licenses.</li>
+            <li><strong>Single-Device License:</strong> Each purchase grants a non-transferable license valid for <strong>1 device</strong> (1 Android phone for Voice Bill; 1 Windows PC for Smart Print Pro).</li>
+            <li><strong>Device Change:</strong> If you change or reset your device, contact support with your license key and registered mobile number/email for assistance with transferring activation.</li>
+            <li><strong>Intellectual Property:</strong> All app code, branding, logo, and designs remain the property of Happy Bharti Group of Company. Unauthorized redistribution, cracking, or resale is prohibited.</li>
+            <li><strong>Pricing &amp; Changes:</strong> Prices shown at checkout may be updated for future buyers without affecting previously issued active licenses.</li>
           </ul>
         </div>
       </details>
@@ -1040,8 +1206,7 @@
           <ul>
             <li><strong>Purchase &amp; Licensing Data:</strong> When buying or claiming a license, we collect your Shop Name, Mobile Number, Email Address, and Razorpay Payment ID strictly to generate, verify, and support your license key.</li>
             <li><strong>Payment Processing:</strong> All payments are processed securely by <strong>Razorpay</strong>. We do not receive, see, or store your card number, CVV, UPI PIN, or netbanking passwords.</li>
-            <li><strong>In-App Business Data:</strong> Bills, inventory, customer udhaar ledger, and reports created inside DUNDRI Voice Bill are stored locally on your Android device in an offline SQLite database unless you choose to export or share them (such as PDF invoices via WhatsApp or JSON backups).</li>
-            <li><strong>Third-Party Sharing:</strong> We do not sell or rent your personal details. Information is shared only with payment/infrastructure services required to complete checkout and licensing (such as Razorpay and Google Workspace storage).</li>
+            <li><strong>Third-Party Sharing:</strong> We do not sell or rent your personal details. Information is shared only with payment/infrastructure services required to complete checkout and licensing.</li>
             <li><strong>Contact &amp; Data Requests:</strong> To update or request deletion of your license contact details, email <a href="mailto:dundrionlinestore@gmail.com">dundrionlinestore@gmail.com</a>.</li>
           </ul>
         </div>
@@ -1065,36 +1230,40 @@
     </div>
 
     <p style="margin-bottom:6px;">
-      Need help or changed your phone? <a id="waSupport" href="#" target="_blank" rel="noopener">WhatsApp Support (+91 98571 85819)</a>
+      Need help or changed your device? <a id="waSupport" href="#" target="_blank" rel="noopener">WhatsApp Support (+91 98571 85819)</a>
     </p>
-    <p>© 2026 <strong>Happy Bharti Group of Company</strong> • DUNDRI Voice Bill V2.2</p>
+    <p>© 2026 <strong>Happy Bharti Group of Company</strong> • DUNDRI &amp; Z-TECH</p>
   </footer>
 
   <script>
-    // ===== CONFIGURATION =====
+    // ===== VOICE BILL CONFIGURATION =====
     const API_URL = "https://script.google.com/macros/s/AKfycbxuCysKKoy990Gqypm2amiw73FVmcHwpwiXKu8hFipNztMhg8rgDTpngyfsGNt4QQiQ/exec";
-    const RAZORPAY_KEY_ID = "rzp_live_UCdmVPalChcCNK"; // Step 3 mein PowerShell ise auto-fill karega (Secret kabhi mat dalna)
-    const AMOUNT_PAISE = 59900; // 59900 = ₹599 (Official Live Price)
+    const RAZORPAY_KEY_ID = "rzp_live_UCdmVPalChcCNK";
+    const AMOUNT_PAISE = 59900; // ₹599
     const SUPPORT_WHATSAPP = "919857185819";
+
+    // ===== SMART PRINT PRO CONFIGURATION =====
+    const SMART_PRINT_API_URL = "REPLACE_WITH_YOUR_ZTECH_LICENSE_WORKER_URL";
+    const SMART_PRINT_DOWNLOAD_URL = "REPLACE_WITH_YOUR_EXE_DOWNLOAD_LINK";
+    const SMART_PRINT_AMOUNT_PAISE = 99900; // ₹999
 
     const RUPEES = Math.round(AMOUNT_PAISE / 100);
     const BTN_LABEL = "BUY NOW — ₹" + RUPEES;
     document.getElementById("priceDisplay").textContent = "₹" + RUPEES;
     document.getElementById("buyBtn").textContent = BTN_LABEL;
     document.getElementById("navCta").textContent = "Buy Now — ₹" + RUPEES;
-    if (AMOUNT_PAISE < 59900) {
-      document.getElementById("offerBadge").textContent = "LIVE TEST • LIMITED";
-      document.getElementById("testNote").textContent = "Razorpay Live Test";
-    }
+
+    const SP_RUPEES = Math.round(SMART_PRINT_AMOUNT_PAISE / 100);
+    const SP_BTN_LABEL = "BUY SMART PRINT — ₹" + SP_RUPEES;
+    document.getElementById("spPriceDisplay").textContent = "₹" + SP_RUPEES;
+    document.getElementById("spBuyBtn").textContent = SP_BTN_LABEL;
 
     document.getElementById("waSupport").href =
-      "https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + encodeURIComponent("Namaste, mujhe DUNDRI VOICE BILL license support chahiye.");
+      "https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + encodeURIComponent("Namaste, mujhe DUNDRI license support chahiye.");
 
     function openPolicy(id) {
       const el = document.getElementById(id);
-      if (el && el.tagName === "DETAILS") {
-        el.open = true;
-      }
+      if (el && el.tagName === "DETAILS") el.open = true;
     }
 
     function showMsg(id, type, html) {
@@ -1119,11 +1288,6 @@
       clearMsg("buyErr");
       clearMsg("buyOk");
       document.getElementById("buyDl").style.display = "none";
-
-      if (API_URL.includes("REPLACE_WITH_") || RAZORPAY_KEY_ID.includes("REPLACE_WITH_")) {
-        showMsg("buyErr", "err", "Admin notice: API_URL aur RAZORPAY_KEY_ID set karein.");
-        return;
-      }
 
       const shop = document.getElementById("shopName").value.trim();
       const phone = document.getElementById("buyerPhone").value.trim();
@@ -1199,6 +1363,104 @@
         btn.disabled = false;
         btn.textContent = BTN_LABEL;
         showMsg("buyErr", "err", "Payment fail hui: " + escapeHtml(resp.error && resp.error.description ? resp.error.description : "Dobara try karein."));
+      });
+
+      rzp.open();
+    }
+
+    function startSmartPrintCheckout() {
+      clearMsg("spBuyErr");
+      clearMsg("spBuyOk");
+      document.getElementById("spBuyDl").style.display = "none";
+
+      const shop = document.getElementById("spShopName").value.trim();
+      const phone = document.getElementById("spPhone").value.trim();
+      const email = document.getElementById("spEmail").value.trim();
+
+      if (phone.replace(/[^0-9]/g, "").length < 10) {
+        showMsg("spBuyErr", "err", "Kripya sahi 10-digit mobile number dalein.");
+        return;
+      }
+      if (!email || !email.includes("@")) {
+        showMsg("spBuyErr", "err", "Kripya valid email address dalein.");
+        return;
+      }
+
+      const btn = document.getElementById("spBuyBtn");
+      btn.disabled = true;
+      btn.textContent = "Opening Razorpay...";
+
+      const rzp = new Razorpay({
+        key: RAZORPAY_KEY_ID,
+        amount: SMART_PRINT_AMOUNT_PAISE,
+        currency: "INR",
+        name: "DUNDRI SMART PRINT",
+        description: "DUNDRI Smart Print Pro (Windows PC) — Happy Bharti Group of Company",
+        prefill: { name: shop || "Print Shop Owner", email: email, contact: phone },
+        notes: { product: "dundri_smart_print", shop_name: shop },
+        theme: { color: "#E5B93A" },
+        handler: async function (response) {
+          btn.textContent = "Generating License Key...";
+          const pid = response.razorpay_payment_id;
+          try {
+            if (SMART_PRINT_API_URL.includes("REPLACE_WITH_")) {
+              showMsg("spBuyOk", "ok",
+                "Payment Successful! (ID: " + escapeHtml(pid) + ")<br/>"
+                + "Aapki License Key jaldi hi aapke WhatsApp (+91 98571 85819) / Email par bhej di jayegi."
+              );
+              if (!SMART_PRINT_DOWNLOAD_URL.includes("REPLACE_WITH_")) {
+                const a = document.getElementById("spBuyDl");
+                a.href = SMART_PRINT_DOWNLOAD_URL;
+                a.style.display = "block";
+              }
+              return;
+            }
+            const url = SMART_PRINT_API_URL
+              + "?payment_id=" + encodeURIComponent(pid)
+              + "&shop=" + encodeURIComponent(shop)
+              + "&phone=" + encodeURIComponent(phone)
+              + "&email=" + encodeURIComponent(email);
+            const res = await fetch(url);
+            const data = await res.json();
+            const key = data.license_key || data.key || "";
+            const dl = data.download_url || (!SMART_PRINT_DOWNLOAD_URL.includes("REPLACE_WITH_") ? SMART_PRINT_DOWNLOAD_URL : "");
+
+            if ((data.ok || data.success) && key) {
+              showMsg("spBuyOk", "ok",
+                "Payment Successful! Aapki License Key:<div class=\"key-box\">" + escapeHtml(key) + "</div>"
+                + "Ise screenshot ya copy karke safe rakhein. (Payment ID: " + escapeHtml(pid) + ")"
+              );
+              if (dl) {
+                const a = document.getElementById("spBuyDl");
+                a.href = dl;
+                a.style.display = "block";
+              }
+            } else {
+              showMsg("spBuyErr", "err",
+                "Payment ID: " + escapeHtml(pid) + " — Key auto-verify nahi hui. WhatsApp (+91 98571 85819) par Payment ID bhejein."
+              );
+            }
+          } catch (e) {
+            showMsg("spBuyErr", "err",
+              "Payment ho gayi (ID: " + escapeHtml(pid) + "). Verify issue aaya — WhatsApp (+91 98571 85819) par Payment ID bhejein."
+            );
+          } finally {
+            btn.disabled = false;
+            btn.textContent = SP_BTN_LABEL;
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            btn.disabled = false;
+            btn.textContent = SP_BTN_LABEL;
+          }
+        }
+      });
+
+      rzp.on("payment.failed", function (resp) {
+        btn.disabled = false;
+        btn.textContent = SP_BTN_LABEL;
+        showMsg("spBuyErr", "err", "Payment fail hui: " + escapeHtml(resp.error && resp.error.description ? resp.error.description : "Dobara try karein."));
       });
 
       rzp.open();
